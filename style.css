@@ -1,0 +1,66 @@
+:root { --pink:#ff8cc8; --ink:#f4e9ff; }
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #000;
+  overflow: hidden;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+  background: #000;
+  cursor: none;            /* the page draws its own glowing cursor */
+  touch-action: none;
+}
+
+#loading {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #777;
+  letter-spacing: .12em;
+  font-size: 14px;
+  pointer-events: none;
+}
+
+#hud {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  opacity: 0;
+  transition: opacity .6s ease;
+  z-index: 5;
+}
+#hud.show { opacity: .7; }
+#hud:hover { opacity: 1; }
+
+#replay {
+  background: #15121c;
+  color: var(--ink);
+  border: 1px solid #3b3350;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+  cursor: pointer;
+}
+#replay:hover { border-color: var(--pink); }
+
+#hint {
+  color: #8f87a3;
+  font-size: 12px;
+  letter-spacing: .06em;
+  transition: opacity .6s;
+}
+#hint.gone { opacity: 0; }
